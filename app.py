@@ -338,6 +338,29 @@ elif section == "Analiză descriptivă":
     ax3.set_title("Matrice de corelații")
     st.pyplot(fig3)
 
+    st.subheader("Top 10 cartiere după prețul mediu")
+
+    avg_price = (
+        df_filtered.groupby("neighbourhood group")["price"]
+        .mean()
+        .sort_values(ascending=False)
+        .head(10)
+    )
+
+    fig4, ax4 = plt.subplots(figsize=(8, 5))
+    avg_price.plot(kind="bar", ax=ax4)
+    ax4.set_title("Top 10 cartiere după prețul mediu")
+    ax4.set_xlabel("Cartier")
+    ax4.set_ylabel("Preț mediu")
+    plt.xticks(rotation=45)
+
+    st.pyplot(fig4)
+
+    st.markdown(f"""
+    <div class="conclusion-box">
+    Cel mai scump cartier din selecția curentă este <b>{avg_price.index[0].title()}</b>.
+    </div>
+    """, unsafe_allow_html=True)
 
 # Sectiunea de agregari si functii de grup
 elif section == "Agregări și funcții de grup":
